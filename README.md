@@ -2,7 +2,7 @@
 
 A Japanese language learning platform: JLPT-based lessons, vocabulary with spoken pronunciation,
 a placement test, student onboarding and a teacher application.
-
+₹
 ## What works today
 - Japan-themed website (washi paper, indigo, vermilion seal, sakura petals), responsive for phone, tablet and desktop
 - Student sign-up in 5 stages (personal, contact, security, display language, legal) with live validation
