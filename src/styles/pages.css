@@ -1,0 +1,82 @@
+/* ===== Home ===== */
+.hero { position: relative; background: var(--ai); color: #fff; overflow: hidden; }
+.hero::before { content: ""; position: absolute; inset: 0; opacity: .55;
+  background:
+    radial-gradient(circle at 50% 100%, transparent 0 26%, rgba(255,255,255,.12) 27% 30%, transparent 31% 42%, rgba(255,255,255,.12) 43% 46%, transparent 47% 58%, rgba(255,255,255,.12) 59% 62%, transparent 63%) 0 0 / 64px 32px,
+    radial-gradient(circle at 50% 100%, transparent 0 26%, rgba(255,255,255,.12) 27% 30%, transparent 31% 42%, rgba(255,255,255,.12) 43% 46%, transparent 47% 58%, rgba(255,255,255,.12) 59% 62%, transparent 63%) 32px 16px / 64px 32px; }
+.hero .inner { position: relative; display: grid; grid-template-columns: 1.1fr .9fr; gap: 2.5rem; align-items: center; padding: 4.5rem 0 5rem; }
+.hero h1 { color: #fff; margin-bottom: .3em; }
+.hero .lead { font-size: 1.15rem; color: #dfe7f6; max-width: 34em; }
+.hero .jp-title { font-family: var(--font-display); font-size: 1.1rem; color: var(--sakura); margin-bottom: .6rem; display: flex; align-items: center; gap: .7rem; }
+.hero-art { position: relative; justify-self: center; width: min(380px, 90%); }
+.hero-art .sun { position: absolute; width: 78%; aspect-ratio: 1; border-radius: 50%; background: var(--shu); right: -6%; top: -8%; }
+.hero-art .frame { position: relative; border-radius: 190px 190px 14px 14px; overflow: hidden; border: 5px solid var(--washi); background: var(--washi-deep); aspect-ratio: 3/4; }
+.hero-art .frame img { width: 100%; height: 100%; object-fit: cover; }
+.hero-art .frame .fallback { height: 100%; display: grid; place-items: center; font-family: var(--font-display); font-size: 6rem; color: var(--ai); }
+.vertical { writing-mode: vertical-rl; font-family: var(--font-display); letter-spacing: .3em; position: absolute; right: -2.2rem; top: 8%; color: var(--sakura); font-size: 1.3rem; }
+
+.section { padding: 4rem 0 0; }
+.section-head { max-width: 40rem; margin-bottom: 2rem; }
+.feature h3 { display: flex; align-items: center; gap: .6rem; }
+.feature .glyph { width: 44px; height: 44px; border-radius: 8px; background: var(--ai); color: #fff; display: grid; place-items: center; font-family: var(--font-display); font-size: 1.4rem; flex: none; }
+
+.path { display: grid; grid-template-columns: repeat(5, 1fr); gap: .8rem; list-style: none; padding: 0; margin: 0; counter-reset: lvl; }
+.path li { background: var(--paper); border: 1px solid var(--line); border-radius: 10px; padding: 1rem; border-bottom: 4px solid var(--ai); }
+.path li:nth-child(5) { border-bottom-color: var(--shu); }
+.path strong { font-family: var(--font-display); font-size: 1.5rem; color: var(--ai-deep); display: block; }
+.path span { font-size: .9rem; color: var(--sumi-soft); }
+
+.cta-band { background: var(--washi-deep); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); padding: 3rem 0; margin-top: 4rem; text-align: center; }
+
+/* ===== Auth / forms pages ===== */
+.page { padding: 2.5rem 0 1rem; }
+.form-card { max-width: 640px; margin: 0 auto; }
+.role-card { text-align: center; text-decoration: none; color: inherit; display: block; transition: transform .15s, border-color .15s; }
+.role-card:hover { transform: translateY(-3px); border-color: var(--shu); color: inherit; }
+.role-card .jp { font-family: var(--font-display); font-size: 3rem; color: var(--shu); display: block; line-height: 1.1; }
+
+/* ===== Dashboard ===== */
+.dash-top { display: grid; grid-template-columns: 1.4fr 1fr; gap: 1.2rem; }
+.dash-top .hello { display: flex; gap: 1rem; align-items: center; }
+.big-num { font-family: var(--font-display); font-size: 2.6rem; font-weight: 800; line-height: 1; }
+.word-card .word { font-family: var(--font-display); font-size: 2.8rem; color: var(--shu-deep); line-height: 1.2; }
+
+/* ===== Lessons ===== */
+.lesson-card { display: flex; gap: 1rem; text-decoration: none; color: inherit; }
+.lesson-card:hover { border-color: var(--shu); color: inherit; }
+.tile { width: 64px; height: 64px; flex: none; border-radius: 10px; background: var(--ai); color: #fff; display: grid; place-items: center; font-family: var(--font-display); font-size: 2rem; position: relative; }
+.tile.done { background: var(--matcha); }
+.filter-row { display: flex; gap: .5rem; flex-wrap: wrap; margin-bottom: 1.4rem; }
+.chip { font: inherit; border: 1.5px solid var(--ai); background: transparent; color: var(--ai); padding: .3rem .9rem; border-radius: 999px; cursor: pointer; font-weight: 500; }
+.chip[aria-pressed="true"] { background: var(--ai); color: #fff; }
+.example-list { list-style: none; padding: 0; margin: 0; display: grid; gap: .6rem; }
+.example { display: flex; align-items: center; gap: 1rem; background: var(--washi); border-left: 4px solid var(--shu); padding: .6rem .9rem; border-radius: 0 8px 8px 0; }
+.example .ja { font-family: var(--font-display); font-size: 1.6rem; color: var(--ai-deep); min-width: 4.5em; }
+.example .rd { color: var(--sumi-soft); font-size: .95rem; }
+.example .en { margin-left: auto; text-align: right; }
+.lesson-nav { display: flex; justify-content: space-between; gap: 1rem; margin-top: 2rem; flex-wrap: wrap; }
+
+/* ===== Vocabulary ===== */
+.vocab-card .word { font-family: var(--font-display); font-size: 2.3rem; color: var(--ai-deep); line-height: 1.2; }
+.vocab-top { display: flex; justify-content: space-between; align-items: flex-start; gap: .6rem; }
+.search-row { display: grid; grid-template-columns: 1fr 180px; gap: .8rem; margin-bottom: 1.4rem; }
+
+/* ===== Placement test ===== */
+.timer { font-family: var(--font-display); font-size: 1.5rem; color: var(--shu-deep); }
+.timer.low { animation: pulse 1s infinite; }
+@keyframes pulse { 50% { opacity: .4; } }
+.q-text { font-size: 1.3rem; font-family: var(--font-display); margin-bottom: 1.2rem; }
+.level-score { display: flex; justify-content: space-between; padding: .5rem 0; border-bottom: 1px dashed var(--line); }
+
+/* ===== Legal ===== */
+.legal h2 { margin-top: 1.6rem; font-size: 1.3rem; }
+
+@media (max-width: 860px) {
+  .hero .inner { grid-template-columns: 1fr; padding: 3rem 0 3.5rem; }
+  .vertical { display: none; }
+  .path { grid-template-columns: repeat(2, 1fr); }
+  .dash-top { grid-template-columns: 1fr; }
+  .search-row { grid-template-columns: 1fr; }
+  .example { flex-wrap: wrap; }
+  .example .en { margin-left: 0; text-align: left; width: 100%; }
+}

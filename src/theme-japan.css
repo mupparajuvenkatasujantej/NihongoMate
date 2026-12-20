@@ -1,0 +1,99 @@
+@import url("https://fonts.googleapis.com/css2?family=Noto+Serif+JP:wght@500;700&family=Noto+Sans+JP:wght@400;500;700&display=swap");
+
+:root { --washi:#f7f1e3; --sumi:#1c1917; --shu:#c8102e; --shu-dark:#8e0b1f; --sakura:#f4c2cf; --gold:#b8902f; --ai:#1f2a44; }
+
+body { background: var(--washi); color: var(--sumi); font-family: "Noto Sans JP", system-ui, sans-serif; }
+body h1, body h2, body h3 { font-family: "Noto Serif JP", serif; color: var(--sumi); }
+body .muted { color: #5b5249; }
+
+/* Falling sakura petals (decoration only) */
+body::after {
+  content: ""; position: fixed; inset: 0; pointer-events: none; z-index: 1; opacity: .55;
+  background-image:
+    radial-gradient(ellipse 7px 4px at 40px 60px, var(--sakura), transparent 70%),
+    radial-gradient(ellipse 6px 4px at 160px 180px, #f9d6df, transparent 70%),
+    radial-gradient(ellipse 8px 5px at 260px 90px, var(--sakura), transparent 70%),
+    radial-gradient(ellipse 5px 3px at 100px 300px, #f9d6df, transparent 70%);
+  background-size: 320px 380px;
+  animation: petals 18s linear infinite;
+}
+@keyframes petals { to { background-position: -120px 380px; } }
+
+/* Header and footer of the normal site */
+body header { background: #fffaf0; border-bottom: 3px solid var(--shu); }
+body header a:not(.btn) { color: var(--sumi); }
+body header a:not(.btn):hover { color: var(--shu); }
+body footer { background: var(--sumi); color: #eadfc8; }
+body footer a { color: var(--sakura); }
+
+/* Hero */
+body .hero {
+  position: relative; overflow: hidden; color: var(--sumi);
+  background: radial-gradient(circle at 80% 20%, rgba(244,194,207,.6), transparent 45%), linear-gradient(180deg, #fbf6ea, #f1e6cf);
+}
+body .hero::before {
+  content: ""; position: absolute; inset: 0; opacity: .5; pointer-events: none;
+  background-image: radial-gradient(circle at 50% 100%, transparent 0 38%, rgba(31,42,68,.14) 39% 41%, transparent 42% 55%, rgba(31,42,68,.14) 56% 58%, transparent 59%);
+  background-size: 64px 32px;
+}
+body .hero .container { position: relative; z-index: 2; }
+body .hero h1 { font-size: clamp(2rem, 5vw, 3.4rem); line-height: 1.15; }
+body .hero .lead { color: #4a4139; }
+body .hero .btn-row, body .hero .jp-title { animation: fadeUp .9s ease both; }
+body .hero h1 { animation: fadeUp .8s .1s ease both; }
+body .hero .lead { animation: fadeUp .8s .25s ease both; }
+body .sun { background: var(--shu); animation: sunGlow 5s ease-in-out infinite; }
+@keyframes sunGlow { 50% { box-shadow: 0 0 60px 14px rgba(200,16,46,.35); } }
+body .hanko { background: var(--shu); color: #fff; border-radius: 6px; }
+body .hero-art .frame { border: 6px solid #fffdf7; box-shadow: 0 20px 50px rgba(28,25,23,.25); animation: floaty 6s ease-in-out infinite; }
+@keyframes floaty { 50% { transform: translateY(-8px); } }
+
+/* Buttons */
+body .btn { border-radius: 999px; font-weight: 600; transition: transform .25s, box-shadow .25s, background .25s; }
+body .btn:hover { transform: translateY(-3px); }
+body .btn-primary { background: linear-gradient(135deg, var(--shu), var(--shu-dark)); color: #fff; border: 0; box-shadow: 0 8px 20px rgba(200,16,46,.28); }
+body .btn-primary:hover { box-shadow: 0 12px 28px rgba(200,16,46,.4); }
+body .btn-light { background: #fff; color: var(--shu); border: 1.5px solid var(--shu); }
+body .btn-ghost { background: transparent; color: var(--ai); border: 1.5px solid var(--ai); }
+
+/* Cards */
+body .card { background: #fffdf7; border: 0; border-top: 4px solid var(--shu); border-radius: 10px; box-shadow: 0 8px 24px rgba(28,25,23,.08); transition: transform .3s, box-shadow .3s; }
+body .card:hover { transform: translateY(-6px); box-shadow: 0 16px 36px rgba(28,25,23,.16); }
+body .glyph { background: var(--shu); color: #fff; border-radius: 6px; display: inline-grid; place-items: center; width: 1.9em; height: 1.9em; margin-right: .5rem; font-family: "Noto Serif JP", serif; }
+
+/* JLPT path and call-to-action band */
+body .path li { border-left: 4px solid var(--shu); background: #fffdf7; transition: transform .3s; }
+body .path li:hover { transform: translateX(6px); }
+body .cta-band { background: linear-gradient(135deg, var(--ai), #121a2e); color: #fff; }
+body .cta-band h2 { color: #fff; }
+body .cta-band .muted { color: #eadfc8; }
+
+/* Scroll-in animation for cards and headings (modern browsers) */
+@keyframes fadeUp { from { opacity: 0; transform: translateY(26px); } to { opacity: 1; transform: none; } }
+@supports (animation-timeline: view()) {
+  body .card, body .path li, body .section-head { animation: fadeUp linear both; animation-timeline: view(); animation-range: entry 0% entry 45%; }
+}
+
+/* Standalone history page (/learn) */
+.hist-page { background: var(--washi); min-height: 100vh; position: relative; z-index: 2; }
+.hist-hero { text-align: center; padding: 90px 20px 70px; color: #fff; background: radial-gradient(circle at 20% 20%, rgba(200,16,46,.45), transparent 45%), linear-gradient(160deg, #1f2a44, #121a2e); }
+.hist-hero h1 { color: #fff; font-size: clamp(2rem, 5vw, 3.2rem); margin: 0 0 12px; }
+.hist-hero p { color: #eadfc8; max-width: 620px; margin: 0 auto; }
+.hist-kanji { font-family: "Noto Serif JP", serif; font-size: clamp(4rem, 14vw, 9rem); margin: 0; line-height: 1; color: var(--shu); text-shadow: 0 0 40px rgba(200,16,46,.5); animation: sunGlow 5s ease-in-out infinite; }
+.hist-timeline { max-width: 860px; margin: 50px auto; padding: 0 20px 0 36px; border-left: 3px solid var(--shu); }
+.hist-item { position: relative; margin: 0 0 30px; padding: 22px 24px; background: #fffdf7; border-radius: 10px; box-shadow: 0 8px 24px rgba(28,25,23,.08); }
+.hist-item::before { content: ""; position: absolute; left: -46px; top: 28px; width: 16px; height: 16px; border-radius: 50%; background: var(--shu); border: 3px solid var(--washi); }
+.hist-era { color: var(--shu); font-weight: 700; font-size: .82rem; letter-spacing: .08em; text-transform: uppercase; }
+.hist-item h2 { margin: 6px 0 8px; font-size: 1.5rem; }
+.hist-item p { margin: 0; line-height: 1.75; color: #3d352e; }
+.hist-bottom { text-align: center; padding: 60px 20px 80px; background: linear-gradient(135deg, var(--ai), #121a2e); color: #fff; }
+.hist-bottom h2 { color: #fff; font-size: 2rem; margin: 0 0 8px; }
+.hist-bottom p { color: #eadfc8; }
+.hist-buttons { display: flex; gap: 14px; justify-content: center; flex-wrap: wrap; margin-top: 22px; }
+.reveal { opacity: 0; transform: translateY(28px); transition: opacity .8s ease, transform .8s ease; }
+.reveal.in { opacity: 1; transform: none; }
+
+@media (prefers-reduced-motion: reduce) {
+  body::after, body .sun, body .hero-art .frame, .hist-kanji { animation: none; }
+  .reveal { opacity: 1; transform: none; transition: none; }
+}

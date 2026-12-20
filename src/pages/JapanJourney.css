@@ -1,0 +1,54 @@
+.jj-wrap { height: 1000vh; position: relative; background: #14110f; }
+.jj-stage { position: sticky; top: 0; height: 100vh; overflow: hidden; }
+.jj-map { position: absolute; inset: 0; background: linear-gradient(160deg, #1f2a44, #8e0b1f); }
+.jj-vignette {
+  position: absolute; inset: 0; pointer-events: none;
+  background: radial-gradient(ellipse at center, transparent 55%, rgba(20,17,15,.55) 100%),
+              linear-gradient(to bottom, rgba(20,17,15,.35), transparent 20%, transparent 80%, rgba(20,17,15,.45));
+}
+.jj-loading {
+  position: absolute; inset: 0; display: grid; place-items: center; text-align: center; padding: 24px;
+  background: #14110f; color: #f6f1e7; font-size: 1.2rem; letter-spacing: .08em; z-index: 5;
+}
+.jj-note {
+  position: absolute; top: 16px; left: 50%; transform: translateX(-50%); z-index: 6; max-width: 90vw;
+  padding: 10px 18px; border-radius: 999px; background: rgba(20,17,15,.8); color: #f6f1e7; font-size: .9rem; text-align: center;
+}
+.jj-caption {
+  position: absolute; top: 50%; width: min(380px, 38vw); transform: translateY(-50%);
+  padding: 22px 24px; color: #f6f1e7; border-left: 4px solid #c8102e; border-radius: 6px;
+  background: rgba(20, 17, 15, .72); backdrop-filter: blur(8px);
+  box-shadow: 0 10px 40px rgba(0,0,0,.4); animation: jjIn .7s ease both; z-index: 3;
+}
+.jj-caption.left { left: 5vw; }
+.jj-caption.right { right: 5vw; border-left: 0; border-right: 4px solid #c8102e; }
+.jj-caption.center { left: 50%; width: min(560px, 86vw); text-align: center; transform: translate(-50%, -50%); border: 0;
+  border-top: 4px solid #c8102e; top: 18%; }
+.jj-caption h2 { margin: 0 0 8px; font-size: 1.5rem; color: #fff; }
+.jj-caption p { margin: 0; line-height: 1.6; color: #eadfc8; }
+@keyframes jjIn { from { opacity: 0; translate: 0 18px; } to { opacity: 1; translate: 0 0; } }
+
+.jj-hint {
+  position: absolute; bottom: 36px; left: 50%; transform: translateX(-50%); color: #f6f1e7; z-index: 3;
+  letter-spacing: .2em; text-transform: uppercase; font-size: .8rem; display: grid; justify-items: center; gap: 6px;
+}
+.jj-hint span { font-size: 1.4rem; animation: jjBounce 1.3s infinite; }
+@keyframes jjBounce { 50% { transform: translateY(8px); } }
+
+.jj-progress { position: absolute; left: 0; right: 0; bottom: 0; height: 4px; background: rgba(255,255,255,.15); z-index: 4; }
+.jj-progress div { height: 100%; background: linear-gradient(90deg, #c8102e, #e58fa8); }
+
+.jj-final {
+  position: absolute; left: 0; right: 0; bottom: 14vh; display: flex; justify-content: center; z-index: 6;
+  opacity: 0; pointer-events: none; transform: translateY(24px); transition: opacity .8s ease, transform .8s ease;
+}
+.jj-final.show { opacity: 1; pointer-events: auto; transform: none; }
+.jj-btn { font-size: 1.2rem; padding: 16px 38px; box-shadow: 0 0 0 0 rgba(200,16,46,.6); animation: jjGlow 2s infinite; }
+@keyframes jjGlow { 70% { box-shadow: 0 0 0 18px rgba(200,16,46,0); } 100% { box-shadow: 0 0 0 0 rgba(200,16,46,0); } }
+
+@media (max-width: 700px) {
+  .jj-caption.left, .jj-caption.right { left: 4vw; right: 4vw; width: auto; top: auto; bottom: 8vh; transform: none; border: 0; border-top: 4px solid #c8102e; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .jj-caption, .jj-hint span, .jj-btn, .jj-loading { animation: none; }
+}

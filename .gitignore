@@ -1,0 +1,7 @@
+node_modules
+dist
+.env
+.DS_Store
+# local database + session secret created by the server
+server/data
+*.log
